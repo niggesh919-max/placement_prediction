@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Prediction Result</h2>
+    <p class="sub">Inputs vs thresholds</p>
+    <table class="grid">
+      <tr><th>Feature</th><th>Input</th><th>Threshold</th></tr>
+      <tr><td>CGPA</td><td>{{ inp.cgpa }}</td><td>{{ thr.cgpa|floatformat:2 }}</td></tr>
+      <tr><td>Skills</td><td>{{ inp.skills }}</td><td>{{ thr.skills|floatformat:2 }}</td></tr>
+      <tr><td>Attendance</td><td>{{ inp.attendance }}</td><td>{{ thr.attendance|floatformat:2 }}</td></tr>
+    </table>
+    <p><strong>{{ result }}</strong></p>
+    <p>Score (rough confidence): {{ score }}%</p>
+    <a class="link" href="/">Try again</a>
+  </div>
+</body>
+</html>

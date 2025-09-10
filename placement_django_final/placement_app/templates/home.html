@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Placement Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Placement Predictor</h2>
+    <ul class="pill">
+      <li>CGPA ≥ 8.59</li>
+      <li>Skills ≥ 7.66</li>
+      <li>Attendance ≥ 8.57</li>
+    </ul>
+    <form method="post" action="/predict/">
+      {% csrf_token %}
+      <label>CGPA (0-10)</label>
+      <input type="number" step="any" name="cgpa" value="" required>
+
+      <label>Skills (Communication Skills 1-10)</label>
+      <input type="number" step="any" name="skills" value="" required>
+
+      <label>Attendance (Prev Sem Result 0-10)</label>
+      <input type="number" step="any" name="attendance" value="" required>
+
+      <button type="submit">Predict</button>
+    </form>
+  </div>
+</body>
+</html>
